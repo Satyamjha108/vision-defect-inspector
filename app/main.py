@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Annotated
+
 from fastapi import FastAPI, File, HTTPException, Response, UploadFile
 
 from app.annotator import annotate_image, image_to_base64_png, image_to_png_bytes
@@ -22,7 +24,7 @@ def health() -> dict[str, str]:
 
 
 @app.post("/inspect")
-async def inspect_image(file: UploadFile = File(...)) -> dict[str, object]:
+async def inspect_image(file: Annotated[UploadFile, File()]) -> dict[str, object]:
     payload = await file.read()
     if not payload:
         raise HTTPException(status_code=400, detail="Empty image upload.")
@@ -44,7 +46,7 @@ async def inspect_image(file: UploadFile = File(...)) -> dict[str, object]:
 
 
 @app.post("/inspect/image")
-async def inspect_image_png(file: UploadFile = File(...)) -> Response:
+async def inspect_image_png(file: Annotated[UploadFile, File()]) -> Response:
     payload = await file.read()
     if not payload:
         raise HTTPException(status_code=400, detail="Empty image upload.")

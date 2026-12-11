@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
 import io
-from pathlib import Path
 import time
+from dataclasses import asdict, dataclass
+from pathlib import Path
 
 import numpy as np
 from PIL import Image
@@ -57,7 +57,7 @@ class DefectDetector:
                 str(self.model_path),
                 providers=["CPUExecutionProvider"],
             )
-        except Exception:
+        except (ImportError, OSError, RuntimeError, ValueError):
             return None
 
     @property
