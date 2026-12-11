@@ -1,0 +1,1 @@
+"""Vision Defect Inspector package."""
