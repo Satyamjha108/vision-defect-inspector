@@ -1,0 +1,7 @@
+{
+  "samples": 20,
+  "accuracy_pct": 100.0,
+  "avg_latency_ms": 1.953,
+  "p95_latency_ms": 2.747,
+  "peak_memory_mb": 1.16
+}
